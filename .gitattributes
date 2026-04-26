@@ -1,0 +1,48 @@
+# Normalize line endings — convert to LF in the repo, check out native on Windows.
+* text=auto eol=lf
+
+# Force LF for everything text-y so cross-platform diffs stay clean.
+*.py     text eol=lf
+*.md     text eol=lf
+*.json   text eol=lf
+*.toml   text eol=lf
+*.yaml   text eol=lf
+*.yml    text eol=lf
+*.txt    text eol=lf
+*.cfg    text eol=lf
+*.ini    text eol=lf
+*.sh     text eol=lf
+
+# Binary types — never normalize.
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pdf    binary
+*.sqlite binary
+*.db     binary
+*.zip    binary
+*.gz     binary
+*.tar    binary
+*.pt     binary
+*.onnx   binary
+*.pkl    binary
+
+# --- GitHub Linguist ---
+# Force every source/doc/config type to count toward repo language stats.
+# By default Linguist excludes Markdown ("prose") and documentation paths;
+# explicit linguist-detectable=true forces inclusion.
+*.py     linguist-detectable=true
+*.md     linguist-detectable=true linguist-documentation=false
+*.json   linguist-detectable=true
+*.toml   linguist-detectable=true
+*.yaml   linguist-detectable=true
+*.yml    linguist-detectable=true
+*.cfg    linguist-detectable=true
+*.ini    linguist-detectable=true
+*.sh     linguist-detectable=true
+
+# Vendor / generated paths excluded from stats (none right now, but reserved).
+data/**       linguist-generated=true
+**/snapshots.sqlite linguist-generated=true
